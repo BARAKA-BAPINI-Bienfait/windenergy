@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:windenergy/features/data/repositories/authentication_repository_impl.dart';
 import 'package:windenergy/features/data/repositories/profile_repository_impl.dart';
+import 'package:windenergy/features/data/repositories/session.dart';
 import 'package:windenergy/features/data/services/db_service.dart';
 import 'package:windenergy/features/domain/entities/profile.dart';
 import 'package:windenergy/utils/exceptions.dart';
@@ -16,11 +18,14 @@ void main() {
   setUp(() {
     mockDbService = MockDbService();
     profileRepositoryImpl = ProfileRepositoryImpl(dbService: mockDbService);
+    if (!GetIt.instance.isRegistered<Session>()) {
+      GetIt.instance.registerSingleton<Session>(Session(UserId: "0"));
+    }
   });
 
   group("readProfile", () {
     test("should return Success", () async {
-      when(() => mockDbService.readProfile())
+      when(() => mockDbService.readProfile(userId: "0"))
           .thenAnswer((_) async => Success());
 
       final result = await profileRepositoryImpl.readProfile();
@@ -28,7 +33,8 @@ void main() {
       expect(result, Success<Profile>());
     });
     test("should return Error", () async {
-      when(() => mockDbService.readProfile()).thenThrow(ServerException());
+      when(() => mockDbService.readProfile(userId: "0"))
+          .thenThrow(ServerException());
       final result = await profileRepositoryImpl.readProfile();
       expect(result, Error<Profile>());
     });

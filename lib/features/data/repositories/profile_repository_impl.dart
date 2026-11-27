@@ -1,3 +1,5 @@
+import 'package:get_it/get_it.dart';
+import 'package:windenergy/features/data/repositories/session.dart';
 import 'package:windenergy/features/data/services/db_service.dart';
 import 'package:windenergy/features/domain/entities/profile.dart';
 import 'package:windenergy/features/domain/repositories/profile_repository.dart';
@@ -12,7 +14,8 @@ class ProfileRepositoryImpl extends ProfileRepository {
   @override
   FutureResult<Profile> readProfile() async {
     try {
-      return await dbService.readProfile();
+      final session = GetIt.instance.get<Session>();
+      return await dbService.readProfile(userId: session.UserId);
     } on ServerException catch (e) {
       return Error<Profile>(reason: e.reason);
     }

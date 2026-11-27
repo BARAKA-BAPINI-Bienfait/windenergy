@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
+import 'package:get_it/get_it.dart';
+import 'package:windenergy/features/data/repositories/session.dart';
 import 'package:windenergy/features/data/repositories/turbine_repository_impl.dart';
 import 'package:windenergy/features/data/services/db_service.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:windenergy/features/domain/entities/pairing_code.dart';
 import 'package:windenergy/features/domain/entities/position.dart';
-import 'package:windenergy/features/domain/entities/profile.dart';
 import 'package:windenergy/features/domain/entities/turbine.dart';
-import 'package:windenergy/features/domain/repositories/turbine_repository.dart';
 import 'package:windenergy/utils/exceptions.dart';
 import 'package:windenergy/utils/result.dart';
 
@@ -19,40 +19,42 @@ void main() {
   setUp(() {
     mockDbService = MockDbService();
     turbineRepositoryImpl = TurbineRepositoryImpl(dbService: mockDbService);
+    if (!GetIt.instance.isRegistered<Session>()) {
+      GetIt.instance.registerSingleton<Session>(Session(UserId: "0"));
+    }
   });
 
-  // groupe createTurbine
   group("createTurbine", () {
     test("should return Success", () async {
-      final serialNumber = "EO-BUNIA-26";
-      final customName = "Eolienne_Nord_01";
-      final position = Position(longitude: 30.245600, latitude: 1.584200);
+      final serialNumber = "test_serial";
+      final customName = "custom_name";
+      final position = Position();
       when(
         () => mockDbService.createTurbine(
+          userId: "0",
           serialNumber: serialNumber,
           customName: customName,
-          latitude: position.latitude,
-          longitude: position.longitude,
+          position: position,
         ),
-      ).thenAnswer((_) async => Success());
+      ).thenAnswer((_) async => Success<int>(value: 0));
       final result = await turbineRepositoryImpl.createTurbine(
         serialNumber: serialNumber,
         customName: customName,
         position: position,
       );
-      expect(result, Success());
+      expect(result, Success<int>(value: 0));
     });
 
-    test("should return error", () async {
-      final serialNumber = "EO-BUNIA-26";
-      final customName = "Eolienne_Nord_01";
-      final position = Position(longitude: 30.245600, latitude: 1.584200);
+    test("should return Error", () async {
+      final serialNumber = "test_serial";
+      final customName = "custom_name";
+      final position = Position();
       when(
         () => mockDbService.createTurbine(
+          userId: "0",
           serialNumber: serialNumber,
           customName: customName,
-          latitude: position.latitude,
-          longitude: position.longitude,
+          position: position,
         ),
       ).thenThrow(ServerException());
       final result = await turbineRepositoryImpl.createTurbine(
@@ -60,14 +62,13 @@ void main() {
         customName: customName,
         position: position,
       );
-      expect(result, Error());
+      expect(result, Error<int>());
     });
   });
 
-  //groupe deleteTurbine
   group("deleteTurbine", () {
     test("should return Success", () async {
-      final turbineId = 001;
+      final turbineId = 0;
       when(() => mockDbService.deleteTurbine(turbineId: turbineId))
           .thenAnswer((_) async => Success());
       final result = await turbineRepositoryImpl.deleteTurbine(
@@ -76,8 +77,8 @@ void main() {
       expect(result, Success());
     });
 
-    test("should return error", () async {
-      final turbineId = 001;
+    test("should return Error", () async {
+      final turbineId = 0;
       when(() => mockDbService.deleteTurbine(turbineId: turbineId))
           .thenThrow(ServerException());
       final result = await turbineRepositoryImpl.deleteTurbine(
@@ -87,26 +88,25 @@ void main() {
     });
   });
 
-  // groupe readCount
   group("readCount", () {
     test("should return Success", () async {
-      when(() => mockDbService.readCount())
-          .thenAnswer((_) async => Success<Profile>());
+      when(() => mockDbService.readCount(userId: "0"))
+          .thenAnswer((_) async => Success<int>(value: 0));
       final result = await turbineRepositoryImpl.readCount();
-      expect(result, Success<Profile>());
+      expect(result, Success<int>(value: 0));
     });
 
-    test("should return error", () async {
-      when(() => mockDbService.readCount()).thenThrow(ServerException());
+    test("should return Error", () async {
+      when(() => mockDbService.readCount(userId: "0"))
+          .thenThrow(ServerException());
       final result = await turbineRepositoryImpl.readCount();
-      expect(result, Error<Profile>());
+      expect(result, Error<int>());
     });
   });
 
-  // groupe readaPairingCode
   group("readPairingCode", () {
     test("should return Success", () async {
-      final turbineId = 002;
+      final turbineId = 0;
       when(() => mockDbService.readPairingCode(turbineId: turbineId))
           .thenAnswer((_) async => Success<PairingCode>());
       final result = await turbineRepositoryImpl.readPairingCode(
@@ -115,8 +115,8 @@ void main() {
       expect(result, Success<PairingCode>());
     });
 
-    test("should return error", () async {
-      final turbineId = 002;
+    test("should return Error", () async {
+      final turbineId = 0;
       when(() => mockDbService.readPairingCode(turbineId: turbineId))
           .thenThrow(ServerException());
       final result = await turbineRepositoryImpl.readPairingCode(
@@ -126,23 +126,22 @@ void main() {
     });
   });
 
-  // groupe readTotalPowerW
   group("readTotalPowerW", () {
     test("should return Success", () async {
-      when(() => mockDbService.readTotalPowerW())
+      when(() => mockDbService.readTotalPowerW(userId: "0"))
           .thenAnswer((_) async => Success<double>());
       final result = await turbineRepositoryImpl.readTotalPowerW();
       expect(result, Success<double>());
     });
 
-    test("should return error", () async {
-      when(() => mockDbService.readTotalPowerW()).thenThrow(ServerException());
+    test("should return Error", () async {
+      when(() => mockDbService.readTotalPowerW(userId: "0"))
+          .thenThrow(ServerException());
       final result = await turbineRepositoryImpl.readTotalPowerW();
       expect(result, Error<double>());
     });
   });
 
-  // groupe readTurbineActivation
   group("readTurbineActivation", () {
     test("should return Success", () async {
       when(() => mockDbService.readTurbineActivation())
@@ -151,7 +150,7 @@ void main() {
       expect(result, Success());
     });
 
-    test("should return error", () async {
+    test("should return Error", () async {
       when(() => mockDbService.readTurbineActivation())
           .thenThrow(ServerException());
       final result = await turbineRepositoryImpl.readTurbineActivation();
@@ -159,58 +158,55 @@ void main() {
     });
   });
 
-  // groupe readTurbines
   group("readTurbines", () {
     test("should return Success", () async {
-      when(() => mockDbService.readTurbines())
-          .thenAnswer((_) async => Success());
+      when(() => mockDbService.readTurbines(userId: "0"))
+          .thenAnswer((_) async => Success<List<Turbine>>());
       final result = await turbineRepositoryImpl.readTurbines();
       expect(result, Success<List<Turbine>>());
     });
 
-    test("should return error", () async {
-      when(() => mockDbService.readTurbines()).thenThrow(ServerException());
+    test("should return Error", () async {
+      when(() => mockDbService.readTurbines(userId: "0"))
+          .thenThrow(ServerException());
       final result = await turbineRepositoryImpl.readTurbines();
       expect(result, Error<List<Turbine>>());
     });
   });
 
-  // groupe updateTurbine
   group("updateTurbine", () {
     test("should return Success", () async {
-      final turbineId = 001;
-      final customName = "Eolienne_Sud_05";
-      final position = Position(longitude: 30.237600, latitude: 5.284430);
+      final turbineId = 0;
+      final customName = "";
+      final position = Position();
       when(
         () => mockDbService.updateTurbine(
-          turbineId: 0,
+          turbineId: turbineId,
           customName: customName,
-          latitude: position.latitude,
-          longitude: position.longitude,
+          position: position,
         ),
-      ).thenAnswer((_) async => Success());
+      ).thenAnswer((_) async => Success<List<Turbine>>());
       final result = await turbineRepositoryImpl.updateTurbine(
-        turbineId: 0,
+        turbineId: turbineId,
         customName: customName,
         position: position,
       );
-      expect(result, Success());
+      expect(result, Success<List<Turbine>>());
     });
 
-    test("should return error", () async {
-      final serialNumber = "EO-BUNIA-26";
-      final customName = "Eolienne_Nord_01";
-      final position = Position(longitude: 30.245600, latitude: 1.584200);
+    test("should return Error", () async {
+      final turbineId = 0;
+      final customName = "";
+      final position = Position();
       when(
         () => mockDbService.updateTurbine(
-          turbineId: 0,
+          turbineId: turbineId,
           customName: customName,
-          latitude: position.latitude,
-          longitude: position.longitude,
+          position: position,
         ),
       ).thenThrow(ServerException());
       final result = await turbineRepositoryImpl.updateTurbine(
-        turbineId: 0,
+        turbineId: turbineId,
         customName: customName,
         position: position,
       );

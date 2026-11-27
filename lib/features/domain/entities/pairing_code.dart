@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 enum PairingStatus { valid, invalid }
 
 class PairingCode extends Equatable {
-  final String userId;
   final int turbinId;
 
   final String codeHash;
@@ -13,7 +12,6 @@ class PairingCode extends Equatable {
   final DateTime? validatedAt;
 
   const PairingCode({
-    this.userId = "",
     this.turbinId = 0,
     this.codeHash = "",
     this.status = PairingStatus.invalid,
@@ -24,5 +22,5 @@ class PairingCode extends Equatable {
 
   @override
   // TODO: implement props
-  List<Object?> get props => [userId, turbinId, codeHash, createdAt];
+  List<Object?> get props => [turbinId, codeHash, createdAt];
 }

@@ -5,7 +5,7 @@ import 'package:windenergy/features/domain/entities/turbine.dart';
 import 'package:windenergy/utils/result.dart';
 
 abstract class TurbineRepository {
-  FutureResult<Profile> readCount();
+  FutureResult<int> readCount();
   FutureResult<double> readTotalPowerW();
   FutureResult<List<Turbine>> readTurbines();
   FutureResult createTurbine({

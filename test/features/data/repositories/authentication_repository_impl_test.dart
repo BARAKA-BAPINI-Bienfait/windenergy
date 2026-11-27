@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:windenergy/features/data/repositories/authentication_repository_impl.dart';
+import 'package:windenergy/features/data/repositories/session.dart';
 import 'package:windenergy/features/data/services/db_service.dart';
 import 'package:windenergy/utils/exceptions.dart';
 import 'package:windenergy/utils/result.dart';
@@ -23,7 +25,7 @@ void main() {
       final email = "test@test.com";
       final password = "pass";
       when(() => mockDbService.signIn(email: email, password: password))
-          .thenAnswer((_) async => Success());
+          .thenAnswer((_) async => Success<String>(value: ""));
       final result = await authenticationRepositoryImpl.signIn(
         email: email,
         password: password,
@@ -41,6 +43,9 @@ void main() {
       );
       expect(result, Error());
     });
+    // tearDown((){
+    //   GetIt.instance.unregister<Session>();
+    // });
   });
 
   group("signUp", () {
@@ -54,7 +59,7 @@ void main() {
           password: password,
           fullName: fullName,
         ),
-      ).thenAnswer((_) async => Success());
+      ).thenAnswer((_) async => Success<String>(value: ""));
       final result = await authenticationRepositoryImpl.signUp(
         email: email,
         password: password,
@@ -95,6 +100,14 @@ void main() {
       when(() => mockDbService.signOut()).thenThrow(ServerException());
       final result = await authenticationRepositoryImpl.signOut();
       expect(result, Error());
+    });
+  });
+
+  // groupe isSignedIn
+  group("isSignedIn", () {
+    test("should return Success", () async {
+      final result = await authenticationRepositoryImpl.isSignedIn();
+      expect(result, Success<bool>(value: false));
     });
   });
 }
