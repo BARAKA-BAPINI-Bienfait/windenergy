@@ -11,3 +11,4 @@ class PositionSupabaseModel extends Position {
     return position;
   }
 }
+
