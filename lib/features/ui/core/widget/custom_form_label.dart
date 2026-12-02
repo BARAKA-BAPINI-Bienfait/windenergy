@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:windenergy/features/ui/core/themes/default.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CustomFormLabel extends StatelessWidget {
   final String text;
@@ -11,7 +13,7 @@ class CustomFormLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
-        style: const TextStyle(
+        style:GoogleFonts.inter(
           fontSize: 13,
           fontWeight: FontWeight.w600,
           color: DefaultColors.ink,

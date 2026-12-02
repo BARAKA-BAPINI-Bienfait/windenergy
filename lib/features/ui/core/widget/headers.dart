@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:windenergy/features/ui/core/themes/default.dart';
 
@@ -27,7 +28,7 @@ class Header2 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       'Bienvenue sur WindWatch',
-      style: TextStyle(
+      style: GoogleFonts.inter(
         fontSize: 28,
         fontWeight: FontWeight.w700,
         height: 1.15,

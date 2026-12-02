@@ -6,11 +6,11 @@ class CustomTextFormField extends StatelessWidget {
   final String hintText;
   final TextInputType? textInputType;
   final Iterable<String>? autofillHints;
-  final bool obscuredText;
+  final bool obscureText;
   final String? Function(String?)? validator;
   const CustomTextFormField({
     super.key,
-    this.obscuredText = false,
+    this.obscureText = false,
     this.hintText = "",
     this.autofillHints,
 
@@ -29,6 +29,7 @@ class CustomTextFormField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       keyboardType: textInputType,
+
       textInputAction: TextInputAction.next,
       autofillHints: autofillHints,
       decoration: InputDecoration(
@@ -49,12 +50,12 @@ class CustomTextFormField extends StatelessWidget {
   }
 }
 
-class EmailFormFild extends CustomTextFormField {
-  EmailFormFild({super.key, super.controller})
+class EmailFormField extends CustomTextFormField {
+  EmailFormField({super.key, super.controller})
     : super(
         autofillHints: const [AutofillHints.email],
         hintText: "email",
-        obscuredText: false,
+        obscureText: false,
         textInputType: TextInputType.emailAddress,
         validator: (v) {
           final value = v?.trim() ?? '';
@@ -71,8 +72,8 @@ class PasswordFormField extends CustomTextFormField {
   PasswordFormField({super.key, super.controller})
     : super(
         autofillHints: const [AutofillHints.email],
-        hintText: "••••••••",
-        obscuredText: true,
+        hintText: "Password",
+        obscureText: true,
         validator: (v) =>
             (v == null || v.isEmpty) ? 'Enter your password.' : null,
       );
@@ -82,7 +83,7 @@ class StringFormFild extends CustomTextFormField {
   const StringFormFild({super.key, super.controller, super.hintText})
     : super(
         autofillHints: const [AutofillHints.email],
-        obscuredText: false,
+        obscureText: false,
         textInputType: TextInputType.emailAddress,
       );
 }
