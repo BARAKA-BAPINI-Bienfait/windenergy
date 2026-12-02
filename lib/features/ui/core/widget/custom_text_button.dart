@@ -18,7 +18,7 @@ class CustomTextButton extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       child: const Text(
-        'Mot de passe oublié ?',
+        'Sign-In',
         style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
     );

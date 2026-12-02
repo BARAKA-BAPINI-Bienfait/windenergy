@@ -27,8 +27,6 @@ class FirebaseService extends DbService {
   DocumentReference<Map<String, dynamic>> get _counter =>
       firestore.collection('meta').doc('turbineCounter');
 
-  /// Un seul endroit pour gérer les erreurs : toute erreur inattendue
-  /// devient une ServerException, et on garde la vraie cause dans la console.
   FutureResult<T> _guard<T>(FutureResult<T> Function() action) async {
     try {
       return await action();

@@ -42,8 +42,8 @@ class CustomTextFormField extends StatelessWidget {
         ),
         enabledBorder: border(DefaultColors.border),
         focusedBorder: border(DefaultColors.accent, 2),
-        errorBorder: border(DefaultColors.error),
-        focusedErrorBorder: border(DefaultColors.error, 2),
+        errorBorder: border(DefaultColors.danger),
+        focusedErrorBorder: border(DefaultColors.danger, 2),
       ),
       validator: validator,
     );
