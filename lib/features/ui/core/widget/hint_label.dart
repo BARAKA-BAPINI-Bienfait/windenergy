@@ -35,3 +35,16 @@ class HintLabel2 extends StatelessWidget {
     );
   }
 }
+
+class HintLabel3 extends StatelessWidget {
+  final String text;
+  const HintLabel3({super.key, this.text = ""});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: GoogleFonts.inter(fontSize: 13, color: DefaultColors.muted),
+    );
+  }
+}

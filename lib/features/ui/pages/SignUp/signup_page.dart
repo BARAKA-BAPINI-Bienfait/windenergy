@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart' hide BackButton;
+import 'package:windenergy/features/domain/entities/telemetry.dart';
+import 'package:windenergy/features/domain/entities/turbine.dart';
 import 'package:windenergy/features/ui/core/themes/default.dart';
 import 'package:windenergy/features/ui/core/widget/Custom_text_form_field.dart';
 import 'package:windenergy/features/ui/core/widget/custom_buttons.dart';
@@ -18,6 +20,7 @@ class SignupPage extends StatefulWidget {
 
 class _SignupPageState extends State<SignupPage> {
   final loading = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

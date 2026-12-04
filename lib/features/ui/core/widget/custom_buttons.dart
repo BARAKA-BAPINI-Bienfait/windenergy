@@ -56,3 +56,64 @@ class BackButton extends StatelessWidget {
     );
   }
 }
+
+class OutlineAction extends StatelessWidget {
+  const OutlineAction({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.color = DefaultColors.accent,
+    this.height = 48,
+  });
+  final String label;
+  final Function() onPressed;
+  final IconData? icon;
+  final Color color;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = OutlinedButton.styleFrom(
+      foregroundColor: color,
+      backgroundColor: Colors.white,
+      side: BorderSide(color: color),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+    );
+    return SizedBox(
+      width: double.infinity,
+      height: height,
+      child: icon == null
+          ? OutlinedButton(
+              onPressed: onPressed,
+              style: style,
+              child: Text(label),
+            )
+          : OutlinedButton.icon(
+              onPressed: onPressed,
+              style: style,
+              icon: Icon(icon, size: 20),
+              label: Text(label),
+            ),
+    );
+  }
+}
+
+class DefaultOutlineButton extends OutlineAction {
+  const DefaultOutlineButton({
+    super.key,
+    required super.label,
+    required super.onPressed,
+    super.icon,
+  }) : super(color: DefaultColors.accent);
+}
+
+class DangerOutlineButton extends OutlineAction {
+  const DangerOutlineButton({
+    super.key,
+    required super.label,
+    required super.onPressed,
+    super.icon,
+  }) : super(color: DefaultColors.danger);
+}
